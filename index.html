@@ -191,6 +191,7 @@ a.video{text-decoration:none;font-size:1.3rem}a.video:hover{border-color:var(--t
     <li style="--c:var(--t-purple)"><b>Equipo de tecnología de Colsubsidio</b>Evalúa si el prototipo se implementa.</li>
     <li style="--c:var(--t-pink)"><b>Equipo Tangram</b>Diseñó la solución con el acompañamiento del profesor mentor Héctor Julián García Otálora.</li>
   </ul>
+  <p id="dl-status" role="status" aria-live="polite" style="margin-top:14px"></p>
 </div></section>
 
 <section id="proceso" class="alt"><div class="wrap">
@@ -257,10 +258,10 @@ a.video{text-decoration:none;font-size:1.3rem}a.video:hover{border-color:var(--t
 <section id="descargas"><div class="wrap">
   <h2>Descargables</h2>
   <ul class="dl">
-    <li style="--c:var(--t-red)"><a href="Poster_Tangram_TPI_2026-2S.pdf" download><b>Póster</b><span>PDF · 1,4 MB</span></a></li>
-    <li style="--c:var(--t-blue)"><a href="Resumen_ejecutivo_Xposible.docx" download><b>Resumen ejecutivo</b><span>Word · 12 KB</span></a></li>
-    <li style="--c:var(--t-purple)"><a href="Infografia_Listas_Xposible.html" download><b>Infografía de Listas Xposible</b><span>HTML · 111 KB</span></a></li>
-    <li style="--c:var(--t-teal)"><a href="Base_prueba_50_personas.xlsx" download><b>Base de prueba (50 personas)</b><span>Excel · 30 KB</span></a></li>
+    <li style="--c:var(--t-red)"><a href="Poster_Tangram_TPI_2026-2S_marca_blanca.pdf" download data-names='["Poster_Tangram_TPI_2026-2S_marca_blanca.pdf", "Poster_Tangram_TPI_2026-2S.pdf"]'><b>Póster</b><span>PDF · 1,4 MB</span></a></li>
+    <li style="--c:var(--t-blue)"><a href="resumen_ejecutivo_xposible.docx" download data-names='["resumen_ejecutivo_xposible.docx", "Resumen_ejecutivo_Xposible.docx"]'><b>Resumen ejecutivo</b><span>Word · 12 KB</span></a></li>
+    <li style="--c:var(--t-purple)"><a href="Infografi_a_Listas_Xposible___Infografi_a_Listas_Xposible.html" download data-names='["Infografi_a_Listas_Xposible___Infografi_a_Listas_Xposible.html", "Infografia_Listas_Xposible.html", "Infografía Listas Xposible _ Infografía Listas Xposible.html", "Infografía.Listas.Xposible._.Infografía.Listas.Xposible.html", "Infografia.Listas.Xposible._.Infografia.Listas.Xposible.html"]'><b>Infografía de Listas Xposible</b><span>HTML · 111 KB</span></a></li>
+    <li style="--c:var(--t-teal)"><a href="Base_prueba_50_personas.xlsx" download data-names='["Base_prueba_50_personas.xlsx"]'><b>Base de prueba (50 personas)</b><span>Excel · 30 KB</span></a></li>
   </ul>
 </div></section>
 
@@ -268,5 +269,24 @@ a.video{text-decoration:none;font-size:1.3rem}a.video:hover{border-color:var(--t
   <div class="stripe" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
   Tangram · Grupo 65 · TPI 2026-2 · Universidad Nacional de Colombia · Proyecto para Xposible, Colsubsidio
 </div></footer>
+<script>
+(function(){
+  var st=document.getElementById('dl-status');
+  document.querySelectorAll('.dl a[data-names]').forEach(function(a){
+    a.addEventListener('click',async function(e){
+      e.preventDefault();
+      var names=JSON.parse(a.dataset.names);
+      for(var i=0;i<names.length;i++){
+        try{
+          var url=encodeURI(names[i]);
+          var r=await fetch(url,{method:'HEAD',cache:'no-store'});
+          if(r.ok){var l=document.createElement('a');l.href=url;l.download=names[i];document.body.appendChild(l);l.click();l.remove();if(st)st.textContent='';return}
+        }catch(err){}
+      }
+      if(st)st.textContent='No se encontró el archivo en el repositorio. Revisa que esté en la raíz.';
+    });
+  });
+})();
+</script>
 </body>
 </html>
